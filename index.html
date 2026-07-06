@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M0. 오리엔테이션 — AI 시대의 디지털 헬스케어 기획자</title>
+<!--
+  ================================================================
+  디지털 헬스케어 서비스 기획자를 위한 AI 실무 마스터 (24h)
+  Module 00 — 오리엔테이션 (60min) · Style: Clinical Swiss · 24 slides
+  Sources:
+    - knowledge-base/AI-기초-1주차/content.md (툴 접속·개인 맞춤 설정·할루시네이션 방지)
+    - knowledge-base/비개발자 - AI에게 안뺏기는 자리, 징검다리/content.md (변화의 파도·자질 7·솔로프리너)
+    - knowledge-base/AX 기획_0715/content.md (AX 정의·2025 타임라인·사람vs AI 분배표·팀장 역할)
+  ================================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   =========================================== */
+html, body { height: 100%; overflow-x: hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+.slide {
+    width: 100vw; height: 100vh; height: 100dvh;
+    overflow: hidden; scroll-snap-align: start;
+    display: flex; flex-direction: column; position: relative;
+}
+.slide-content {
+    position: relative; z-index: 2;
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    max-height: 100%; overflow: hidden; padding: var(--slide-padding);
+}
+:root {
+    --title-size: clamp(1.5rem, 5vw, 4rem);
+    --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+    --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+    --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+    --small-size: clamp(0.65rem, 1vw, 0.875rem);
+    --slide-padding: clamp(1rem, 4vw, 4rem);
+    --content-gap: clamp(0.5rem, 2vw, 2rem);
+    --element-gap: clamp(0.25rem, 1vw, 1rem);
+}
+.card, .container, .content-box { max-width: min(90vw, 1000px); max-height: min(80vh, 700px); }
+.feature-list, .bullet-list { gap: clamp(0.4rem, 1vh, 1rem); }
+.feature-list li, .bullet-list li { font-size: var(--body-size); line-height: 1.4; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: clamp(0.5rem, 1.5vw, 1rem); }
+img, .image-container { max-width: 100%; max-height: min(50vh, 400px); object-fit: contain; }
+@media (max-height: 700px) {
+    :root { --slide-padding: clamp(0.75rem, 3vw, 2rem); --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+            --title-size: clamp(1.25rem, 4.5vw, 2.5rem); --h2-size: clamp(1rem, 3vw, 1.75rem); }
+}
+@media (max-height: 600px) {
+    :root { --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem); --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+            --title-size: clamp(1.1rem, 4vw, 2rem); --body-size: clamp(0.7rem, 1.2vw, 0.95rem); }
+    .nav-dots, .keyboard-hint, .decorative { display: none; }
+}
+@media (max-height: 500px) {
+    :root { --slide-padding: clamp(0.4rem, 2vw, 1rem); --title-size: clamp(1rem, 3.5vw, 1.5rem);
+            --h2-size: clamp(0.9rem, 2.5vw, 1.25rem); --body-size: clamp(0.65rem, 1vw, 0.85rem); }
+}
+@media (max-width: 600px) {
+    :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
+    .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+    html { scroll-behavior: auto; }
+}
+
+/* ===========================================
+   CLINICAL SWISS — DESIGN TOKENS
+   =========================================== */
+:root {
+    --bg: #F7F9F8;
+    --ink: #0E2A2B;
+    --sub-ink: #3E5A58;
+    --teal: #0E7C7B;
+    --mint: #D9F2EE;
+    --coral: #FF6B57;
+    --card-bg: #FFFFFF;
+    --line: #DCE8E5;
+    --mono: 'IBM Plex Mono', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'IBM Plex Sans KR', sans-serif; background: var(--bg); color: var(--ink); }
+
+.grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--mint) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--mint) 1px, transparent 1px);
+    background-size: 48px 48px; opacity: .22; z-index: 0;
+}
+.slide-label {
+    position: absolute; top: clamp(1rem, 3vh, 2rem); left: var(--slide-padding);
+    font-family: var(--mono); font-size: var(--small-size); letter-spacing: .14em;
+    color: var(--teal); display: flex; align-items: center; gap: .6rem; z-index: 5;
+}
+.slide-label::before { content: ''; width: 10px; height: 10px; background: var(--coral); border-radius: 2px; }
+.slide-footer {
+    position: absolute; bottom: clamp(.8rem, 2.5vh, 1.6rem); left: var(--slide-padding); right: var(--slide-padding);
+    display: flex; justify-content: space-between; font-family: var(--mono);
+    font-size: clamp(.55rem, .9vw, .7rem); color: #7FA09C; letter-spacing: .08em; z-index: 5;
+}
+h2.sec-title { font-size: var(--h2-size); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; margin-bottom: var(--content-gap); }
+h2.sec-title .accent { color: var(--teal); }
+h2.sec-title .hl { box-shadow: inset 0 -0.35em 0 var(--mint); }
+.lead { font-size: var(--body-size); color: var(--sub-ink); line-height: 1.7; max-width: 46em; }
+
+.tile {
+    background: var(--card-bg); border: 1.5px solid var(--line); border-radius: 14px;
+    padding: clamp(.7rem, 1.6vw, 1.4rem); position: relative;
+    box-shadow: 0 2px 0 var(--line);
+}
+.tile .t-icon { font-size: clamp(1.1rem, 2.2vw, 1.7rem); margin-bottom: .4em; }
+.tile h4 { font-size: clamp(.8rem, 1.4vw, 1.05rem); font-weight: 600; margin-bottom: .35em; }
+.tile p { font-size: clamp(.65rem, 1.1vw, .85rem); color: var(--sub-ink); line-height: 1.55; }
+.tile .t-num { position: absolute; top: .7rem; right: .9rem; font-family: var(--mono); font-size: var(--small-size); color: var(--teal); font-weight: 600; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.slide.active .reveal { opacity: 1; transform: none; }
+.slide.active .r1 { transition-delay: .05s; }
+.slide.active .r2 { transition-delay: .18s; }
+.slide.active .r3 { transition-delay: .31s; }
+.slide.active .r4 { transition-delay: .44s; }
+.slide.active .r5 { transition-delay: .57s; }
+.slide.active .r6 { transition-delay: .70s; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(3deg); } }
+
+/* === S1. 타이틀 === */
+.s-title .tag {
+    display: inline-flex; align-items: center; gap: .6rem; width: fit-content;
+    font-family: var(--mono); font-size: var(--small-size); letter-spacing: .12em;
+    color: var(--teal); border: 1.5px solid var(--teal); padding: .45rem 1rem; border-radius: 999px;
+}
+.s-title .tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); animation: pulse 2s infinite; }
+.s-title h1 { font-size: var(--title-size); font-weight: 700; line-height: 1.15; margin: 1.2rem 0 .9rem; letter-spacing: -.02em; }
+.s-title h1 .accent { color: var(--teal); box-shadow: inset 0 -0.28em 0 var(--mint); }
+.s-title .sub { font-size: clamp(.9rem, 1.8vw, 1.3rem); font-weight: 300; color: var(--sub-ink); max-width: 34em; line-height: 1.7; }
+.s-title .meta-bar {
+    margin-top: clamp(1.2rem, 4vh, 2.6rem); padding-top: 1rem; border-top: 1.5px solid var(--ink);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
+    font-family: var(--mono); font-size: var(--small-size); color: var(--teal); max-width: min(88vw, 900px);
+}
+.cross { position: absolute; top: 12%; right: 8%; width: clamp(70px, 12vw, 150px); height: clamp(70px, 12vw, 150px); animation: floaty 5s ease-in-out infinite; z-index: 1; }
+.cross::before, .cross::after { content: ''; position: absolute; background: var(--teal); border-radius: 12px; }
+.cross::before { left: 35%; top: 0; width: 30%; height: 100%; }
+.cross::after { top: 35%; left: 0; height: 30%; width: 100%; }
+.cross span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: clamp(1.2rem, 2.6vw, 2.2rem); z-index: 2; }
+
+/* === S2. 아젠다 === */
+.agenda { display: flex; flex-direction: column; gap: clamp(.5rem, 1.4vh, 1rem); max-width: min(88vw, 800px); }
+.agenda-row { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.4rem); background: var(--card-bg); border: 1.5px solid var(--line); border-radius: 12px; padding: clamp(.6rem, 1.5vw, 1.1rem) clamp(.9rem, 2vw, 1.5rem); }
+.agenda-row .q-no { font-family: var(--mono); font-weight: 600; color: #fff; background: var(--teal); border-radius: 8px; padding: .35rem .65rem; font-size: clamp(.7rem, 1.2vw, .9rem); flex-shrink: 0; }
+.agenda-row .q-text { font-size: clamp(.85rem, 1.6vw, 1.15rem); font-weight: 500; }
+.agenda-row .q-text small { display: block; font-weight: 300; color: var(--sub-ink); font-size: clamp(.65rem, 1.1vw, .85rem); margin-top: .2em; }
+
+/* === 타임라인 === */
+.timeline { display: flex; flex-direction: column; gap: clamp(.35rem, 1vh, .8rem); max-width: min(88vw, 880px); }
+.tl-row { display: flex; align-items: flex-start; gap: clamp(.7rem, 2vw, 1.4rem); }
+.tl-year {
+    font-family: var(--mono); font-weight: 600; color: #fff; background: var(--teal);
+    padding: .35rem .7rem; border-radius: 8px; font-size: clamp(.7rem, 1.2vw, .95rem); flex-shrink: 0; min-width: 4.2em; text-align: center;
+}
+.tl-row.hot .tl-year { background: var(--coral); }
+.tl-desc { font-size: clamp(.72rem, 1.35vw, 1rem); color: var(--sub-ink); line-height: 1.55; padding-top: .25em; }
+.tl-desc b { color: var(--ink); font-weight: 600; }
+
+/* === 인용 대형 슬라이드 === */
+.big-quote { max-width: min(88vw, 860px); }
+.big-quote .q-mark { font-family: var(--mono); font-size: clamp(2.5rem, 7vw, 5rem); color: var(--mint); line-height: 1; }
+.big-quote p { font-size: clamp(1.1rem, 2.8vw, 2rem); font-weight: 600; line-height: 1.5; letter-spacing: -.01em; }
+.big-quote p .accent { color: var(--teal); }
+.big-quote p .warn { color: var(--coral); }
+.big-quote .attribution { margin-top: 1.2em; font-family: var(--mono); font-size: var(--small-size); color: var(--sub-ink); }
+
+/* === 2단 비교 === */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.8rem, 2vw, 1.6rem); max-width: min(90vw, 960px); }
+@media (max-width: 700px) { .duo { grid-template-columns: 1fr; } }
+.duo-col { background: var(--card-bg); border: 1.5px solid var(--line); border-radius: 16px; padding: clamp(.9rem, 2vw, 1.6rem); }
+.duo-col.warn { border-color: var(--coral); background: #FFF4F1; }
+.duo-col.safe { border-color: var(--teal); background: #F0FAF8; }
+.duo-col h4 { font-family: var(--mono); font-size: clamp(.7rem, 1.2vw, .9rem); letter-spacing: .1em; margin-bottom: .8em; }
+.duo-col.warn h4 { color: var(--coral); }
+.duo-col.safe h4 { color: var(--teal); }
+.duo-col ul { list-style: none; display: flex; flex-direction: column; gap: clamp(.3rem, 1vh, .7rem); }
+.duo-col li { font-size: clamp(.7rem, 1.3vw, .95rem); line-height: 1.5; color: var(--sub-ink); padding-left: 1.3em; position: relative; }
+.duo-col.warn li::before { content: '▸'; position: absolute; left: 0; color: var(--coral); }
+.duo-col.safe li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+.duo-col li b { color: var(--ink); }
+
+/* === 데이터 테이블 === */
+.data-table { max-width: min(92vw, 1000px); border-collapse: collapse; background: var(--card-bg); border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1.5px var(--line); }
+.data-table th { font-family: var(--mono); font-size: clamp(.6rem, 1vw, .8rem); letter-spacing: .08em; background: var(--ink); color: #fff; padding: clamp(.4rem, 1vw, .8rem) clamp(.6rem, 1.4vw, 1.1rem); text-align: left; }
+.data-table td { font-size: clamp(.62rem, 1.15vw, .88rem); color: var(--sub-ink); line-height: 1.45; padding: clamp(.35rem, .9vw, .7rem) clamp(.6rem, 1.4vw, 1.1rem); border-top: 1px solid var(--line); }
+.data-table td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.data-table tr:nth-child(even) td { background: #FAFCFB; }
+.data-table .tick { color: var(--teal); font-weight: 700; }
+
+/* === 넘버 리스트 (직종 7) === */
+.num-list { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.4rem, 1.1vw, .9rem); max-width: min(90vw, 920px); }
+@media (max-width: 700px) { .num-list { grid-template-columns: 1fr; } }
+.num-item { display: flex; align-items: flex-start; gap: .8rem; background: var(--card-bg); border: 1.5px solid var(--line); border-radius: 12px; padding: clamp(.55rem, 1.3vw, 1rem); }
+.num-item.hit { border-color: var(--teal); background: #F0FAF8; }
+.num-item .n { font-family: var(--mono); font-weight: 600; color: var(--teal); font-size: clamp(.85rem, 1.6vw, 1.2rem); flex-shrink: 0; }
+.num-item .txt { font-size: clamp(.7rem, 1.25vw, .95rem); line-height: 1.5; }
+.num-item .txt small { display: block; color: var(--sub-ink); font-size: clamp(.6rem, 1vw, .78rem); margin-top: .15em; }
+
+/* === 로드맵 그리드 === */
+.mod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.5rem, 1.2vw, 1rem); max-width: min(92vw, 1020px); }
+@media (max-width: 760px) { .mod-grid { grid-template-columns: 1fr 1fr; } }
+.mod-card {
+    background: var(--card-bg); border: 1.5px solid var(--line); border-radius: 12px;
+    padding: clamp(.6rem, 1.3vw, 1.1rem); display: flex; flex-direction: column; gap: .3em;
+}
+.mod-card.now { border-color: var(--coral); box-shadow: 0 3px 0 var(--coral); }
+.mod-card .m-no { font-family: var(--mono); font-size: clamp(.6rem, 1vw, .78rem); color: var(--teal); font-weight: 600; display: flex; justify-content: space-between; }
+.mod-card .m-no .hrs { color: var(--coral); }
+.mod-card .m-name { font-size: clamp(.72rem, 1.3vw, .98rem); font-weight: 600; line-height: 1.35; }
+.mod-card .m-desc { font-size: clamp(.6rem, 1vw, .8rem); color: var(--sub-ink); line-height: 1.45; }
+
+/* === 플로우 다이어그램 === */
+.flow-map { display: flex; align-items: stretch; gap: clamp(.3rem, .8vw, .7rem); max-width: min(94vw, 1080px); flex-wrap: wrap; }
+.flow-node { flex: 1; min-width: 130px; background: var(--card-bg); border: 1.5px solid var(--line); border-radius: 12px; padding: clamp(.55rem, 1.2vw, 1rem); position: relative; }
+.flow-node::after { content: '→'; position: absolute; right: -1em; top: 50%; transform: translateY(-50%); color: var(--teal); font-weight: 700; font-size: clamp(.8rem, 1.5vw, 1.2rem); z-index: 2; }
+.flow-node:last-child::after { content: ''; }
+.flow-node .f-stage { font-family: var(--mono); font-size: clamp(.55rem, .95vw, .72rem); color: var(--coral); letter-spacing: .08em; margin-bottom: .3em; }
+.flow-node .f-title { font-weight: 600; font-size: clamp(.72rem, 1.3vw, .98rem); margin-bottom: .25em; }
+.flow-node .f-mods { font-family: var(--mono); font-size: clamp(.58rem, 1vw, .78rem); color: var(--teal); }
+.flow-node .f-tools { font-size: clamp(.58rem, 1vw, .76rem); color: var(--sub-ink); margin-top: .2em; line-height: 1.4; }
+
+/* === 스텝 플로우 (카드 나열) === */
+.step-flow { display: flex; align-items: stretch; gap: clamp(.4rem, 1vw, .9rem); max-width: min(92vw, 980px); flex-wrap: wrap; }
+.step-flow .tile { flex: 1; min-width: 150px; }
+
+/* === 링크 리스트 === */
+.link-list { display: flex; flex-direction: column; gap: clamp(.4rem, 1.2vh, .8rem); max-width: min(88vw, 760px); }
+.link-row {
+    display: flex; align-items: center; gap: clamp(.6rem, 1.6vw, 1.2rem);
+    background: var(--card-bg); border: 1.5px solid var(--line); border-radius: 12px;
+    padding: clamp(.5rem, 1.3vw, 1rem) clamp(.8rem, 1.8vw, 1.4rem);
+}
+.link-row .l-name { font-weight: 600; font-size: clamp(.78rem, 1.4vw, 1.05rem); min-width: 8.5em; }
+.link-row .l-url { font-family: var(--mono); font-size: clamp(.62rem, 1.1vw, .85rem); color: var(--teal); word-break: break-all; }
+.link-row .l-note { margin-left: auto; font-size: clamp(.6rem, 1vw, .78rem); color: var(--sub-ink); text-align: right; flex-shrink: 0; }
+
+/* === 이미지 프레임 === */
+.img-frame {
+    background: var(--card-bg); border: 1.5px solid var(--line); border-radius: 16px;
+    padding: clamp(.5rem, 1.2vw, 1rem); box-shadow: 0 4px 0 var(--line);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    max-width: min(90vw, 980px);
+}
+.img-frame img { border-radius: 8px; max-height: min(56vh, 480px); width: auto; }
+.img-frame figcaption { font-size: var(--small-size); color: var(--sub-ink); font-family: var(--mono); }
+.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1rem, 2.6vw, 2.2rem); align-items: center; max-width: min(94vw, 1120px); }
+@media (max-width: 820px) { .split { grid-template-columns: 1fr; } .split .img-frame img { max-height: 34vh; } }
+
+/* === 코드블록 === */
+.code-card {
+    background: #0F2626; border-radius: 14px; padding: clamp(.8rem, 1.8vw, 1.5rem);
+    max-width: min(92vw, 900px); position: relative; box-shadow: 0 5px 0 #0A1B1B;
+}
+.code-card .c-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .7em; font-family: var(--mono); font-size: var(--small-size); color: #6ECCC4; }
+.code-card .c-head::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--coral); box-shadow: 14px 0 0 #FFC24B, 28px 0 0 #4FCB8D; margin-right: 26px; }
+.code-card pre {
+    font-family: var(--mono); font-size: clamp(.58rem, 1.05vw, .82rem); line-height: 1.65;
+    color: #C8EDE8; white-space: pre-wrap; max-height: min(48vh, 380px); overflow: hidden;
+}
+.copy-hint { position: absolute; top: clamp(.8rem, 1.8vw, 1.5rem); right: clamp(.8rem, 1.8vw, 1.5rem); font-family: var(--mono); font-size: clamp(.55rem, .9vw, .7rem); color: #6ECCC4; border: 1px solid #2E5652; padding: .3rem .7rem; border-radius: 6px; }
+
+/* === 케어루프 브리프 === */
+.brief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(.8rem, 2vw, 1.6rem); max-width: min(92vw, 1000px); }
+@media (max-width: 760px) { .brief { grid-template-columns: 1fr; } }
+.brief-card { background: var(--ink); color: #fff; border-radius: 16px; padding: clamp(.9rem, 2vw, 1.6rem); }
+.brief-card .b-label { font-family: var(--mono); font-size: var(--small-size); color: #6ECCC4; letter-spacing: .14em; margin-bottom: .6em; }
+.brief-card h3 { font-size: clamp(1.1rem, 2.4vw, 1.8rem); font-weight: 700; margin-bottom: .3em; }
+.brief-card p { font-size: clamp(.68rem, 1.2vw, .9rem); color: #A9CCC8; line-height: 1.65; }
+
+/* === 배너 === */
+.next-banner {
+    margin-top: var(--content-gap); background: var(--ink); color: #fff; border-radius: 14px;
+    padding: clamp(.8rem, 1.8vw, 1.4rem) clamp(1rem, 2.2vw, 1.8rem);
+    display: flex; align-items: center; gap: 1rem; max-width: min(88vw, 760px);
+}
+.next-banner .nb-label { font-family: var(--mono); font-size: var(--small-size); color: #6ECCC4; letter-spacing: .12em; flex-shrink: 0; }
+.next-banner .nb-title { font-weight: 600; font-size: clamp(.85rem, 1.6vw, 1.2rem); }
+
+/* === 내비게이션 === */
+.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--coral); width: 0%; z-index: 100; transition: width .3s ease; }
+.nav-dots { position: fixed; right: clamp(.6rem, 1.5vw, 1.4rem); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .42rem; z-index: 100; }
+.nav-dots a { width: 8px; height: 8px; border-radius: 50%; background: #B9D6D0; transition: all .25s; }
+.nav-dots a.on { background: var(--teal); transform: scale(1.45); }
+.slide-counter { position: fixed; bottom: clamp(.8rem, 2vh, 1.4rem); right: clamp(1rem, 2.5vw, 2rem); font-family: var(--mono); font-size: var(--small-size); color: var(--teal); z-index: 100; }
+.keyboard-hint { position: fixed; bottom: clamp(.8rem, 2vh, 1.4rem); left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: clamp(.55rem, .9vw, .7rem); color: #7FA09C; z-index: 100; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ============ S1. 타이틀 ============ -->
+<section class="slide s-title" id="s1">
+  <div class="grid-bg"></div>
+  <div class="cross decorative"><span>AI</span></div>
+  <div class="slide-content">
+    <div class="tag reveal r1"><span class="dot"></span>MODULE 00 · ORIENTATION · 60 MIN</div>
+    <h1 class="reveal r2">AI 시대의<br><span class="accent">디지털 헬스케어</span> 기획자</h1>
+    <p class="sub reveal r3">24시간 완주 로드맵 — 프롬프트 기초부터 Claude Code 업무 자동화까지,<br>헬스케어 서비스 기획 실무에 바로 쓰는 AI 도구 전 과정.</p>
+    <div class="meta-bar reveal r4"><span>DIGITAL HEALTHCARE × AI MASTER COURSE</span><span>24H · 13 MODULES · 300+ 실습 캡처</span></div>
+  </div>
+</section>
+
+<!-- ============ S2. 오늘 답할 질문 ============ -->
+<section class="slide" id="s2">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · 아젠다</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">60분 동안, <span class="accent">세 가지 질문</span>에 답합니다</h2>
+    <div class="agenda">
+      <div class="agenda-row reveal r2"><span class="q-no">Q1</span><span class="q-text">AI는 헬스케어 기획 업무를 어디까지 바꿨나?<small>대체의 타임라인 · 기획자에게 남는 일 · AX의 파도</small></span></div>
+      <div class="agenda-row reveal r3"><span class="q-no">Q2</span><span class="q-text">24시간 동안 무엇을, 어떤 순서로 배우나?<small>도구 지도 · 13개 모듈 로드맵 · 수료 시 갖게 되는 산출물</small></span></div>
+      <div class="agenda-row reveal r4"><span class="q-no">Q3</span><span class="q-text">지금 당장 무엇을 준비해야 하나?<small>5개 툴 가입 · 개인 맞춤 설정 · 실습 프로젝트 '케어루프' 브리프</small></span></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>MODULE 00 AGENDA</span><span>M0 — 02</span></div>
+</section>
+
+<!-- ============ S3. 변화의 파도 ============ -->
+<section class="slide" id="s3">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q1 왜 지금인가</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">AI가 대체해 온 일,<br><span class="accent">속도를 직접 보면</span> 달라집니다</h2>
+    <div class="timeline">
+      <div class="tl-row reveal r2"><div class="tl-year">2021</div><div class="tl-desc">챗봇·가상 비서, <b>데이터 추출·처리 자동화</b>, 요약·간단 보고서</div></div>
+      <div class="tl-row reveal r2"><div class="tl-year">2022</div><div class="tl-desc">이미지 생성, 번역 품질 개선, <b>기초 법률 검토</b></div></div>
+      <div class="tl-row reveal r3"><div class="tl-year">2023</div><div class="tl-desc">프로그래밍 보조, 콘텐츠 초안, <b>투자 분석·포트폴리오 관리</b></div></div>
+      <div class="tl-row reveal r4"><div class="tl-year">2024</div><div class="tl-desc">AI 튜터, <b>의료 진단 보조</b>, 작곡·각본 — 헬스케어 코앞까지 진입</div></div>
+      <div class="tl-row hot reveal r5"><div class="tl-year">2025</div><div class="tl-desc"><b>실시간 멀티모달 에이전트</b>, 자율적 업무 처리·의사결정, 개인화된 전문가급 어시스턴트</div></div>
+      <div class="tl-row hot reveal r6"><div class="tl-year">지금</div><div class="tl-desc"><b>에이전트가 기획서→시장조사→프로토타입까지</b> 한 번에 수행</div></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 03</span></div>
+</section>
+
+<!-- ============ S4. 10년 전에도 그랬다 ============ -->
+<section class="slide" id="s4">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q1 왜 지금인가</div>
+  <div class="slide-content">
+    <div class="big-quote">
+      <div class="q-mark reveal r1">"</div>
+      <p class="reveal r2">10년 전, TV 광고 직책자의 수요가<br>줄어든다고 했을 때 <span class="warn">아무도 믿지 않았습니다.</span></p>
+      <p class="reveal r3" style="margin-top:.8em; font-size:clamp(.95rem,2.2vw,1.5rem); font-weight:400; color:var(--sub-ink);">타겟 분석, 사용자 행동 분석, 개인화 메시징, 실행 계획까지 —<br>헬스케어 서비스 기획의 '작성하는 일'은 <span class="accent" style="font-weight:600;">AI가 우리보다 잘하게 됩니다.</span><br>믿기지 않아도, 이번엔 2년 안에 옵니다.</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 04</span></div>
+</section>
+
+<!-- ============ S5. 업무 지형 ============ -->
+<section class="slide" id="s5">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q1 업무 지형</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">헬스케어 기획자의 업무,<br>AI는 <span class="hl">어디까지 들어와 있나</span></h2>
+    <div class="duo">
+      <div class="duo-col warn reveal r2">
+        <h4>AI가 이미 잘하는 일</h4>
+        <ul>
+          <li><b>시장·경쟁사 리서치</b> — 딥리서치가 100개 웹소스를 30분 만에 브리핑</li>
+          <li><b>VOC·설문 분석</b> — 환자 리뷰 수천 건 분류·요약 자동화</li>
+          <li><b>기획서·요구사항 초안</b> — 구조화된 문서 5분 생성</li>
+          <li><b>화면 설계 목업</b> — 텍스트 한 줄로 UI 시안 생성</li>
+          <li><b>주간 보고·지표 리포트</b> — 데이터만 주면 대시보드까지</li>
+        </ul>
+      </div>
+      <div class="duo-col safe reveal r3">
+        <h4>기획자에게 남는 일 (더 커지는 일)</h4>
+        <ul>
+          <li><b>규제·윤리 판단</b> — 의료법·개인정보보호법 딜레마의 최종 의사결정</li>
+          <li><b>임상 현장 맥락</b> — 의료진·환자의 미묘한 뉘앙스 읽기</li>
+          <li><b>이해관계자 중재</b> — 병원·보험사·환자 사이 합의 설계</li>
+          <li><b>AI 활용 방법 설계</b> — AI와 사람의 강점을 조합하는 워크플로 설계</li>
+          <li><b>위기 관리</b> — 예측 못 한 상황의 문제 해결과 커뮤니케이션</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 05</span></div>
+</section>
+
+<!-- ============ S6. AI로 채울 수 없는 자질 7 ============ -->
+<section class="slide" id="s6">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q1 남는 역량</div>
+  <div class="slide-content" style="align-items:center;">
+    <h2 class="sec-title reveal r1" style="text-align:center;">AI로 채울 수 없는 <span class="accent">7가지 자질</span> — 헬스케어 기획 버전</h2>
+    <table class="data-table reveal r2">
+      <thead><tr><th>자질</th><th>헬스케어 기획에서의 모습</th></tr></thead>
+      <tbody>
+        <tr><td>고도 맥락 이해</td><td>진료실의 미묘한 뉘앙스, 환자-보호자-의료진 관계의 맥락 읽기</td></tr>
+        <tr><td>조직·리더십</td><td>병원 조직문화 이해, 도입 저항 관리, 현장 동기 부여</td></tr>
+        <tr><td>새로운 패턴의 문제 해결</td><td>의료·데이터·UX를 융합한 기존에 없던 서비스 모델 설계</td></tr>
+        <tr><td>윤리적 의사결정</td><td>민감정보 활용 vs 환자 편익의 딜레마에 자신 있게 답하기</td></tr>
+        <tr><td>고객 맞춤</td><td>환자군별 가치관·라이프스타일 반영, 다중 이해관계자 중재</td></tr>
+        <tr><td>AI 활용 방법 설계</td><td>임상 워크플로에 AI와 인간의 강점을 함께 녹이기 — <span class="tick">이 과정의 목표</span></td></tr>
+        <tr><td>위기 관리</td><td>의료사고·데이터 유출 등 돌발 상황의 리더십과 커뮤니케이션</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 06</span></div>
+</section>
+
+<!-- ============ S7. 수요가 늘어날 직종 ============ -->
+<section class="slide" id="s7">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q1 설국열차의 앞칸</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">AI 시대에 <span class="hl">수요가 늘어날 직종 7</span> — 우리는 몇 개나 겹칠까</h2>
+    <div class="num-list">
+      <div class="num-item reveal r2"><span class="n">01</span><span class="txt">AI 윤리 전문가<small>의료 AI의 편향·안전성 검증 — 헬스케어와 직결</small></span></div>
+      <div class="num-item reveal r2"><span class="n">02</span><span class="txt">AI 시스템 관리자<small>서비스에 붙은 AI 기능의 운영·모니터링</small></span></div>
+      <div class="num-item reveal r3"><span class="n">03</span><span class="txt">데이터 사이언티스트<small>건강 데이터 분석·지표 설계</small></span></div>
+      <div class="num-item hit reveal r3"><span class="n">04</span><span class="txt">AI 도구 – 인간 설계자<small>✓ 서비스 기획자가 정확히 여기에 있습니다</small></span></div>
+      <div class="num-item reveal r4"><span class="n">05</span><span class="txt">창의적인 직종<small>새로운 케어 경험·콘텐츠 설계</small></span></div>
+      <div class="num-item hit reveal r4"><span class="n">06</span><span class="txt">감성 지능 직종 (간호사·상담사)<small>✓ 헬스케어는 감성 지능의 산업</small></span></div>
+      <div class="num-item hit reveal r5"><span class="n">07</span><span class="txt">복잡한 의사결정 리더십<small>✓ 도메인 지식 × AI 융합 — 기획 리더의 자리</small></span></div>
+    </div>
+    <p class="lead reveal r6" style="margin-top:var(--element-gap); font-size:clamp(.7rem,1.2vw,.95rem);">헬스케어 기획자는 7개 중 <b>최소 3개가 겹치는 유리한 위치</b> — 단, AI 도구를 다룬다는 전제에서.</p>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 07</span></div>
+</section>
+
+<!-- ============ S8. AX의 파도 ============ -->
+<section class="slide" id="s8">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q1 AX의 파도</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1"><span class="accent">AX</span> (AI Transformation) —<br>회사가 우리에게 기대하는 것이 바뀐다</h2>
+    <div class="step-flow">
+      <div class="tile reveal r2"><div class="t-num">DEF</div><div class="t-icon">🌊</div><h4>AX란?</h4><p>비즈니스 모델·프로세스·시스템 전반에 AI를 접목해 조직 전체를 혁신하는 과정. 헬스케어는 규제 산업이라 더 정교한 기획이 필요합니다.</p></div>
+      <div class="tile reveal r3"><div class="t-num">THEN</div><div class="t-icon">🧑‍🤝‍🧑</div><h4>예전 기획 리더</h4><p>"OO씨가 잘하니 이 업무를 맡겨야겠어" — 사람을 매니징하는 사람.</p></div>
+      <div class="tile reveal r4"><div class="t-num">NOW</div><div class="t-icon">🤖</div><h4>미래의 기획 리더</h4><p>업무를 잘게 나눠 <b>사람과 AI를 적절히 배치하고 시너지를 내는 사람.</b> 이 배치 설계가 곧 기획 역량입니다.</p></div>
+    </div>
+    <p class="lead reveal r5" style="margin-top:var(--content-gap); font-size:clamp(.72rem,1.3vw,1rem);">사람과 AI가 함께 일하는 것이 자연스러워지는 시대 — <b>"어떤 단계를 AI에게 줄 것인가"를 답할 수 있는 기획자</b>가 앞칸에 탑니다.</p>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 08</span></div>
+</section>
+
+<!-- ============ S9. 사람 vs AI 업무 분배 ============ -->
+<section class="slide" id="s9">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q1 업무 분배 감각</div>
+  <div class="slide-content" style="align-items:center;">
+    <h2 class="sec-title reveal r1" style="text-align:center;">업무 분배 감각 — <span class="hl">사람의 일 vs AI의 일</span></h2>
+    <table class="data-table reveal r2">
+      <thead><tr><th>구분</th><th>사람이 잘하는 일 · 맥락과 감정</th><th>AI가 잘하는 일 · 속도와 정확성</th></tr></thead>
+      <tbody>
+        <tr><td>창의적 사고</td><td>신규 케어 서비스 컨셉 기획</td><td>화면 시안 100개 생성, 안내 문구 초안</td></tr>
+        <tr><td>감정과 소통</td><td>환자 불만 상담, 의료진 갈등 중재</td><td>응대 스크립트 작성, 환자별 맞춤 메시지</td></tr>
+        <tr><td>직관적 판단</td><td>신규 시장 진출 결정, 핵심 인재 면접</td><td>의료 진단 보조, 위험도 스코어링</td></tr>
+        <tr><td>맥락 이해</td><td>병원 회의 분위기 읽고 제안 타이밍 조절</td><td>환자 리뷰 감정 분석·분류</td></tr>
+        <tr><td>데이터 처리</td><td>분석 결과에서 서비스 인사이트 도출</td><td>이용 패턴 분석, 이상 징후 탐지</td></tr>
+        <tr><td>반복 업무</td><td>(비효율 — 사람이 하면 아까운 일)</td><td>데이터 입력, 문서 분류, 일정 정리</td></tr>
+      </tbody>
+    </table>
+    <p class="lead reveal r3" style="margin-top:var(--element-gap); font-size:clamp(.68rem,1.2vw,.92rem); text-align:center;">이 표의 오른쪽 열 전부가 이 과정의 실습 목록입니다 — <b>24시간 후, 오른쪽 열은 AI에게 넘기세요.</b></p>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 09</span></div>
+</section>
+
+<!-- ============ S10. 과정의 관점 ============ -->
+<section class="slide" id="s10">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q2 과정의 관점</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">이 과정의 목표는<br><span class="accent">'툴을 아는 기획자'가 아니라<br>'AI로 일하는 기획자'</span></h2>
+    <div class="step-flow">
+      <div class="tile reveal r2"><div class="t-num">01</div><div class="t-icon">🧭</div><h4>도구보다 업무 순서</h4><p>리서치→문서→비주얼→자동화, 기획 업무의 흐름 그대로 모듈을 배치했습니다.</p></div>
+      <div class="tile reveal r3"><div class="t-num">02</div><div class="t-icon">🩺</div><h4>모든 실습이 헬스케어</h4><p>만성질환 관리 앱, 비대면 진료, 복약 알림 — 예시 프롬프트 전부 우리 도메인입니다.</p></div>
+      <div class="tile reveal r4"><div class="t-num">03</div><div class="t-icon">📸</div><h4>따라 하면 되는 캡처</h4><p>전 과정 실제 화면 캡처 300+장. 어느 버튼을 누르는지까지 그대로 보여줍니다.</p></div>
+      <div class="tile reveal r5"><div class="t-num">04</div><div class="t-icon">🔁</div><h4>끝은 자동화</h4><p>배운 것을 Claude Code로 묶어 '반복 업무가 스스로 돌아가는' 상태까지 갑니다.</p></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>DIGITAL HEALTHCARE × AI MASTER COURSE</span><span>M0 — 10</span></div>
+</section>
+
+<!-- ============ S11. 툴 비교표 (캡처) ============ -->
+<!--
+  source:   knowledge-base/AI-기초-1주차/content.md
+  original: sources/AI 기초 1주차/AI 기초 1주차_images/image 2.png
+  image:    images/m0/tool-comparison.png
+-->
+<section class="slide" id="s11">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q2 툴 스택</div>
+  <div class="slide-content" style="align-items:center;">
+    <h2 class="sec-title reveal r1" style="text-align:center;">우리가 24시간 동안 다룰 <span class="accent">도구 지도</span></h2>
+    <figure class="img-frame reveal r2">
+      <img src="images/m0/tool-comparison.png" alt="AI 툴 기능 비교표 — Google AI Studio, ChatGPT, Gemini, Claude, Genspark, 미리캔버스, CapCut, Lovable, n8n의 기능별 지원 현황과 월 가격 정책">
+      <figcaption>기능별 지원 현황 + 월 가격 정책 — 무료 구간만으로도 과정 완주 가능</figcaption>
+    </figure>
+    <p class="lead reveal r3" style="text-align:center; margin-top:.6rem; font-size:clamp(.7rem,1.2vw,.95rem);">이 표는 즐겨찾기 해두세요. 매 모듈 시작마다 "지금 어느 칸을 배우는지" 짚고 갑니다.</p>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 11</span></div>
+</section>
+
+<!-- ============ S12. 업무 흐름 → 모듈 매핑 ============ -->
+<section class="slide" id="s12">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q2 업무 흐름 매핑</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">기획 업무의 흐름에 <span class="hl">모듈을 얹으면</span></h2>
+    <div class="flow-map">
+      <div class="flow-node reveal r2"><div class="f-stage">STAGE 1</div><div class="f-title">조사한다</div><div class="f-mods">M1 · M2</div><div class="f-tools">프롬프트 기초, 딥리서치, AI Mode</div></div>
+      <div class="flow-node reveal r3"><div class="f-stage">STAGE 2</div><div class="f-title">문서로 만든다</div><div class="f-mods">M3 · M5</div><div class="f-tools">캔버스, GPTs, Genspark PPT</div></div>
+      <div class="flow-node reveal r4"><div class="f-stage">STAGE 3</div><div class="f-title">보여준다</div><div class="f-mods">M4 · M6</div><div class="f-tools">나노바나나 이미지, Veo 영상</div></div>
+      <div class="flow-node reveal r5"><div class="f-stage">STAGE 4</div><div class="f-title">검증한다</div><div class="f-mods">M7 · M9 · M10</div><div class="f-tools">NotebookLM, AI Studio 프로토타입, 배포</div></div>
+      <div class="flow-node reveal r6"><div class="f-stage">STAGE 5</div><div class="f-title">반복을 없앤다</div><div class="f-mods">M8 · M11</div><div class="f-tools">Flows, Apps Script, Claude Code</div></div>
+    </div>
+    <p class="lead reveal r6" style="margin-top:var(--content-gap); font-size:clamp(.72rem,1.3vw,1rem);">순서대로 들으면 <b>기획서 한 벌이 처음부터 끝까지 AI와 함께 완성되는 구조</b>입니다. 특정 단계만 골라 들어도 됩니다.</p>
+  </div>
+  <div class="slide-footer"><span>COURSE DESIGN PRINCIPLE</span><span>M0 — 12</span></div>
+</section>
+
+<!-- ============ S13. 로드맵 전반부 ============ -->
+<section class="slide" id="s13">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q2 24H 로드맵 ①</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">로드맵 전반부 — <span class="accent">기획의 손발 만들기</span> (12h)</h2>
+    <div class="mod-grid">
+      <div class="mod-card now reveal r2"><div class="m-no"><span>M00</span><span class="hrs">1h</span></div><div class="m-name">오리엔테이션</div><div class="m-desc">지금 이 시간 — 로드맵·툴 접속·맞춤 설정</div></div>
+      <div class="mod-card reveal r2"><div class="m-no"><span>M01</span><span class="hrs">2h</span></div><div class="m-name">프롬프트 기초</div><div class="m-desc">좋은 프롬프트 4요소, 페르소나·기능 정의 실습</div></div>
+      <div class="mod-card reveal r3"><div class="m-no"><span>M02</span><span class="hrs">2.5h</span></div><div class="m-name">AI 리서치</div><div class="m-desc">딥리서치로 비대면 진료 규제·DTx 경쟁사 분석</div></div>
+      <div class="mod-card reveal r3"><div class="m-no"><span>M03</span><span class="hrs">2.5h</span></div><div class="m-name">기획 문서 작성</div><div class="m-desc">캔버스·프로젝트·GPTs로 기획서 어시스턴트 구축</div></div>
+      <div class="mod-card reveal r4"><div class="m-no"><span>M04</span><span class="hrs">3h</span></div><div class="m-name">이미지 생성</div><div class="m-desc">나노바나나 프로 — 환자 여정맵·온보딩 시안</div></div>
+      <div class="mod-card reveal r4"><div class="m-no"><span>M05</span><span class="hrs">2.5h</span></div><div class="m-name">PPT & 제안서</div><div class="m-desc">Genspark 4가지 방법으로 병원 B2B 제안서</div></div>
+    </div>
+    <p class="lead reveal r5" style="margin-top:var(--content-gap); font-size:clamp(.7rem,1.2vw,.95rem);">전반부가 끝나면: 리서치 브리핑·기획서·비주얼·제안서 덱이 <b>모두 AI 초안으로 나오는 상태</b></p>
+  </div>
+  <div class="slide-footer"><span>24H COURSE MAP 1/2</span><span>M0 — 13</span></div>
+</section>
+
+<!-- ============ S14. 로드맵 후반부 ============ -->
+<section class="slide" id="s14">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q2 24H 로드맵 ②</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">로드맵 후반부 — <span class="accent">시스템으로 굳히기</span> (12h)</h2>
+    <div class="mod-grid">
+      <div class="mod-card reveal r2"><div class="m-no"><span>M06</span><span class="hrs">2h</span></div><div class="m-name">영상 콘텐츠</div><div class="m-desc">Veo·Flow·Vids — 서비스 소개·환자 교육 영상</div></div>
+      <div class="mod-card reveal r2"><div class="m-no"><span>M07</span><span class="hrs">2h</span></div><div class="m-name">NotebookLM 지식 허브</div><div class="m-desc">규제 노트북·컴플라이언스 어시스턴트</div></div>
+      <div class="mod-card reveal r3"><div class="m-no"><span>M08</span><span class="hrs">2.5h</span></div><div class="m-name">업무 자동화</div><div class="m-desc">Flows·Apps Script — 설문 분석·메일 머지</div></div>
+      <div class="mod-card reveal r3"><div class="m-no"><span>M09</span><span class="hrs">2.5h</span></div><div class="m-name">바이브코딩 입문</div><div class="m-desc">AI Studio·Stitch — 증상 자가체크 미니앱</div></div>
+      <div class="mod-card reveal r4"><div class="m-no"><span>M10</span><span class="hrs">1.5h</span></div><div class="m-name">Antigravity 배포</div><div class="m-desc">서비스 랜딩페이지 제작→GitHub 공개 배포</div></div>
+      <div class="mod-card reveal r4"><div class="m-no"><span>M11</span><span class="hrs">3h</span></div><div class="m-name">Claude Code</div><div class="m-desc">자동화 8단계 — 지표 리포트·경쟁사 모니터링</div></div>
+    </div>
+    <p class="lead reveal r5" style="margin-top:var(--content-gap); font-size:clamp(.7rem,1.2vw,.95rem);">마지막 <b>M12 캡스톤(1h)</b>: 10개 툴을 묶어 나만의 헬스케어 AI 워크플로를 설계하고 발표합니다.</p>
+  </div>
+  <div class="slide-footer"><span>24H COURSE MAP 2/2</span><span>M0 — 14</span></div>
+</section>
+
+<!-- ============ S15. 수료 시 산출물 ============ -->
+<section class="slide" id="s15">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q2 수료 산출물</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">24시간 후, 여러분 폴더에 남는 것 — <span class="hl">산출물 12종</span></h2>
+    <div class="num-list" style="grid-template-columns:repeat(3,1fr); max-width:min(94vw,1060px);">
+      <div class="num-item reveal r2"><span class="n">📋</span><span class="txt">규제·경쟁사 리서치 브리핑<small>M2 · 딥리서치</small></span></div>
+      <div class="num-item reveal r2"><span class="n">📄</span><span class="txt">서비스 기획서 v1<small>M3 · 캔버스</small></span></div>
+      <div class="num-item reveal r2"><span class="n">🤖</span><span class="txt">나만의 기획 어시스턴트 GPT<small>M3 · GPTs</small></span></div>
+      <div class="num-item reveal r3"><span class="n">🗺️</span><span class="txt">환자 여정맵 인포그래픽<small>M4 · 나노바나나</small></span></div>
+      <div class="num-item reveal r3"><span class="n">📱</span><span class="txt">앱 온보딩 화면 시안<small>M4 · 나노바나나</small></span></div>
+      <div class="num-item reveal r3"><span class="n">📊</span><span class="txt">병원 B2B 제안서 덱<small>M5 · Genspark</small></span></div>
+      <div class="num-item reveal r4"><span class="n">🎬</span><span class="txt">서비스 소개 영상<small>M6 · Veo</small></span></div>
+      <div class="num-item reveal r4"><span class="n">📚</span><span class="txt">컴플라이언스 노트북<small>M7 · NotebookLM</small></span></div>
+      <div class="num-item reveal r4"><span class="n">⚙️</span><span class="txt">설문 자동 분석 리포트<small>M8 · Apps Script</small></span></div>
+      <div class="num-item reveal r5"><span class="n">🩺</span><span class="txt">증상 자가체크 미니앱<small>M9 · AI Studio</small></span></div>
+      <div class="num-item reveal r5"><span class="n">🌐</span><span class="txt">공개 배포된 랜딩페이지<small>M10 · Antigravity</small></span></div>
+      <div class="num-item reveal r5"><span class="n">🔁</span><span class="txt">주간 리포트 자동화 봇<small>M11 · Claude Code</small></span></div>
+    </div>
+    <p class="lead reveal r6" style="margin-top:var(--element-gap); font-size:clamp(.7rem,1.2vw,.95rem);">전부 <b>실제 업무·포트폴리오에 그대로 쓸 수 있는 형태</b>로 만듭니다. 가상 예시로 만들고, 내 서비스로 치환하세요.</p>
+  </div>
+  <div class="slide-footer"><span>COURSE DELIVERABLES</span><span>M0 — 15</span></div>
+</section>
+
+<!-- ============ S16. 학습 방법 ============ -->
+<section class="slide" id="s16">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q3 학습 방법</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">완주하는 사람들의 <span class="hl">3가지 습관</span></h2>
+    <div class="step-flow">
+      <div class="tile reveal r2"><div class="t-num">RULE 1</div><div class="t-icon">⌨️</div><h4>눈으로 보지 말고 손으로</h4><p>모든 실습 프롬프트는 복붙 가능하게 제공됩니다. 캡처와 내 화면을 비교하며 그대로 따라 하세요.</p></div>
+      <div class="tile reveal r3"><div class="t-num">RULE 2</div><div class="t-icon">📸</div><h4>프롬프트 + 스크린샷 인증</h4><p>각 모듈 과제는 '사용한 프롬프트 + 결과 스크린샷' 페어로 기록합니다. 이 기록이 곧 나의 AI 포트폴리오가 됩니다.</p></div>
+      <div class="tile reveal r4"><div class="t-num">RULE 3</div><div class="t-icon">🏥</div><h4>내 서비스로 치환</h4><p>실습 예시는 가상의 만성질환 관리 앱 '케어루프'. 각 실습 끝마다 지금 내 프로젝트로 바꿔 한 번 더 돌려보세요.</p></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 16</span></div>
+</section>
+
+<!-- ============ S17. 인증 기록 체계 ============ -->
+<section class="slide" id="s17">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q3 기록 체계</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">기록이 곧 자산 — <span class="accent">실습 폴더는 이렇게</span></h2>
+    <div class="split">
+      <div>
+        <ul class="bullet-list reveal r2" style="list-style:none; display:flex; flex-direction:column;">
+          <li style="padding-left:1.5em; position:relative;"><b style="position:absolute;left:0;color:var(--teal);">①</b> 모듈별 폴더 하나 — <b>프롬프트는 .txt, 결과는 스크린샷</b>으로 페어 저장</li>
+          <li style="padding-left:1.5em; position:relative;"><b style="position:absolute;left:0;color:var(--teal);">②</b> 잘 나온 프롬프트는 <b>'나의 프롬프트 북'</b> 문서에 별도 누적</li>
+          <li style="padding-left:1.5em; position:relative;"><b style="position:absolute;left:0;color:var(--teal);">③</b> M11에서 이 폴더를 통째로 Claude Code에 넘겨 <b>자동화 재료</b>로 씁니다</li>
+          <li style="padding-left:1.5em; position:relative;"><b style="position:absolute;left:0;color:var(--teal);">④</b> 사내 공유·이직 포트폴리오·링크드인 글감으로 재활용</li>
+        </ul>
+      </div>
+      <div class="code-card reveal r3" style="max-width:100%;">
+        <div class="c-head">healthcare-ai-course/</div>
+        <pre>📁 m01-prompt/
+   ├─ persona-prompt.txt
+   └─ result-screenshot.png
+📁 m02-research/
+   ├─ dtx-competitor-brief.txt
+   └─ deep-research-result.png
+📁 m03-docs/ ...
+📄 나의-프롬프트-북.md   ← 계속 누적
+📄 케어루프-프로젝트-노트.md</pre>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>과제 인증 방식: 프롬프트 + 스크린샷 페어</span><span>M0 — 17</span></div>
+</section>
+
+<!-- ============ S18. 툴 첫 접속 ============ -->
+<section class="slide" id="s18">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q3 실습 준비</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">지금 바로, <span class="accent">5개 툴 가입·접속</span>부터</h2>
+    <div class="link-list">
+      <div class="link-row reveal r2"><span class="l-name">ChatGPT</span><span class="l-url">chat.openai.com</span><span class="l-note">M1·M3 메인 — 무료로 시작</span></div>
+      <div class="link-row reveal r3"><span class="l-name">Claude</span><span class="l-url">claude.ai</span><span class="l-note">문서 작성 강점 · M11 Claude Code 기반</span></div>
+      <div class="link-row reveal r4"><span class="l-name">Gemini</span><span class="l-url">gemini.google.com/app</span><span class="l-note">딥리서치·나노바나나 — 구글 계정이면 끝</span></div>
+      <div class="link-row reveal r5"><span class="l-name">Genspark</span><span class="l-url">genspark.ai</span><span class="l-note">M5 PPT 제작 — 일 100크레딧 무료</span></div>
+      <div class="link-row reveal r6"><span class="l-name">Google AI Studio</span><span class="l-url">aistudio.google.com</span><span class="l-note">M9 바이브코딩 — 무료</span></div>
+    </div>
+    <p class="lead reveal r6" style="margin-top:var(--content-gap); font-size:clamp(.7rem,1.2vw,.95rem);">💡 회사 메일보다 <b>개인 구글 계정</b>을 권장합니다 — 실습 산출물을 이직·포트폴리오에도 쓸 수 있게.</p>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 18</span></div>
+</section>
+
+<!-- ============ S19. 무료 vs 유료 ============ -->
+<section class="slide" id="s19">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q3 비용 가이드</div>
+  <div class="slide-content" style="align-items:center;">
+    <h2 class="sec-title reveal r1" style="text-align:center;">결제는 언제? — <span class="hl">무료로 버티다가, 병목이 생기면</span></h2>
+    <table class="data-table reveal r2">
+      <thead><tr><th>툴</th><th>무료로 가능한 것</th><th>유료 전환 시점 (월 비용)</th></tr></thead>
+      <tbody>
+        <tr><td>ChatGPT</td><td>기본 대화·캔버스·GPTs 사용</td><td>GPTs 직접 제작·고급 모델이 필요할 때 ($20)</td></tr>
+        <tr><td>Gemini</td><td>웹검색·기본 나노바나나</td><td>딥리서치를 매일 돌릴 때 (29,000원)</td></tr>
+        <tr><td>Claude</td><td>기본 대화·문서 작성</td><td>M11 Claude Code를 실무 도입할 때 ($20)</td></tr>
+        <tr><td>Genspark</td><td>일 100크레딧 — 실습 충분</td><td>PPT를 주 3회+ 만들 때 ($25)</td></tr>
+        <tr><td>AI Studio</td><td>전부 무료 (API도 무료 쿼터)</td><td>— 결제 불필요</td></tr>
+      </tbody>
+    </table>
+    <p class="lead reveal r3" style="margin-top:var(--element-gap); font-size:clamp(.68rem,1.2vw,.92rem); text-align:center;">이 과정의 실습은 <b>전부 무료 구간으로 완주 가능</b>하게 설계했습니다. 결제는 과정이 끝난 뒤 병목을 확인하고 하세요.</p>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 19</span></div>
+</section>
+
+<!-- ============ S20. 개인 맞춤 설정 (캡처) ============ -->
+<!--
+  source:   knowledge-base/AI-기초-1주차/content.md
+  original: sources/AI 기초 1주차/AI 기초 1주차_images/image 5.png
+  image:    images/m0/chatgpt-custom-settings.png
+-->
+<section class="slide" id="s20">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q3 실습 ①</div>
+  <div class="slide-content">
+    <div class="split">
+      <div>
+        <h2 class="sec-title reveal r1">첫 실습:<br>ChatGPT를 <span class="hl">헬스케어 기획 파트너</span>로 세팅</h2>
+        <ul class="bullet-list reveal r2" style="list-style:none; display:flex; flex-direction:column;">
+          <li style="padding-left:1.5em; position:relative;"><b style="position:absolute;left:0;color:var(--teal);">①</b> 프로필 사진 → <b>개인 맞춤 설정</b> 메뉴 진입</li>
+          <li style="padding-left:1.5em; position:relative;"><b style="position:absolute;left:0;color:var(--teal);">②</b> 직업란: "디지털 헬스케어 서비스 기획자"</li>
+          <li style="padding-left:1.5em; position:relative;"><b style="position:absolute;left:0;color:var(--teal);">③</b> <b>맞춤형 지침</b>에 다음 슬라이드의 프롬프트 붙여넣기</li>
+          <li style="padding-left:1.5em; position:relative;"><b style="position:absolute;left:0;color:var(--teal);">④</b> 이후 모든 대화에 자동 적용되는지 확인</li>
+        </ul>
+      </div>
+      <figure class="img-frame reveal r3">
+        <img src="images/m0/chatgpt-custom-settings.png" alt="ChatGPT 개인 맞춤 설정 화면 — 맞춤형 지침에 할루시네이션 방지 프롬프트가 입력된 캡처">
+        <figcaption>개인 맞춤 설정 → 맞춤형 지침 입력 화면</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 20</span></div>
+</section>
+
+<!-- ============ S21. 할루시네이션 방지 프롬프트 ============ -->
+<section class="slide" id="s21">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q3 실습 ① 복붙 프롬프트</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">의료 도메인의 제1원칙 — <span class="accent">할루시네이션 방지</span></h2>
+    <p class="lead reveal r2" style="margin-bottom:var(--element-gap); font-size:clamp(.7rem,1.25vw,.95rem);">잘못된 의학 정보·규제 해석은 서비스 리스크로 직결됩니다. 맞춤형 지침 맨 위에 이 프롬프트를 고정하세요.</p>
+    <div class="code-card reveal r3">
+      <div class="c-head">custom-instructions.txt</div>
+      <span class="copy-hint">전체 선택 → 복사</span>
+      <pre>&lt;할루시네이션 방지 프롬프트&gt;
+당신은 언어 모델로서, 사실과 추측을 명확히 구분해야 합니다.
+
+1. 확실히 알고 있는 사실만 답변하세요. 단 한 번 등장했을 법한
+   정보(싱글톤)는 "불확실"로 처리하세요.
+2. 불확실한 질문에 추측하지 말고 "모르겠습니다(IDK)"라고 답하세요.
+3. 확신이 75% 이하라면 답변을 보류하세요.
+4. 답이 애매하면 맥락을 명확히 하는 추가 질문을 반환하세요.
+5. 틀릴 수 있는 추측은 허용되지 않습니다.
+
+최종 원칙: 정확성 &gt; 완결성.
++ (헬스케어 추가) 의학적 판단·법령 해석은 반드시 근거 출처를 함께 제시하고,
+  출처가 없으면 "전문가 검증 필요"라고 표시하세요.</pre>
+    </div>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 21</span></div>
+</section>
+
+<!-- ============ S22. 케어루프 브리프 ============ -->
+<section class="slide" id="s22">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · Q3 실습 프로젝트</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">24시간을 함께할 가상 서비스 — <span class="accent">'케어루프'</span></h2>
+    <div class="brief">
+      <div class="brief-card reveal r2">
+        <div class="b-label">PRACTICE PROJECT</div>
+        <h3>CareLoop</h3>
+        <p>만성질환(당뇨·고혈압) 환자의 복약·혈당 기록·생활 습관을 관리하고, 보호자·의료진과 데이터를 연결하는 모바일 서비스.</p>
+      </div>
+      <div class="step-flow" style="flex-direction:column; gap:clamp(.4rem,1vh,.8rem);">
+        <div class="tile reveal r3"><div class="t-num">👤</div><h4>페르소나</h4><p>52세 당뇨 초진 환자 '김정호' — 자가 관리가 처음이고, 앱 사용이 익숙하지 않음. 보호자는 30대 딸.</p></div>
+        <div class="tile reveal r4"><div class="t-num">🎯</div><h4>핵심 과제</h4><p>복약 순응도 높이기 · 혈당 기록 습관화 · 이상 징후 시 의료진 연결 — 매 모듈 실습이 이 과제를 다룹니다.</p></div>
+        <div class="tile reveal r5"><div class="t-num">🔁</div><h4>이렇게 활용</h4><p>실습은 케어루프로 따라 하고, 과제는 <b>내 실제 프로젝트로 치환</b>해 한 번 더 — 두 배로 남습니다.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>PRACTICE PROJECT BRIEF</span><span>M0 — 22</span></div>
+</section>
+
+<!-- ============ S23. 커리어 보험 ============ -->
+<section class="slide" id="s23">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · 하나 더</div>
+  <div class="slide-content">
+    <div class="big-quote">
+      <div class="q-mark reveal r1">"</div>
+      <p class="reveal r2">정규직 5인의 생산성 =<br><span class="accent">자동화를 이루어 낸 1인</span>의 생산성</p>
+      <p class="reveal r3" style="margin-top:.8em; font-size:clamp(.9rem,2vw,1.35rem); font-weight:400; color:var(--sub-ink);">AI 자동화 역량은 회사 안에서는 성과가 되고,<br>회사 밖에서는 <b>솔로프리너로 독립할 수 있는 커리어 보험</b>이 됩니다.<br>이 과정의 산출물 12종이 그 첫 밑천입니다.</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span></span><span>M0 — 23</span></div>
+</section>
+
+<!-- ============ S24. 체크리스트 + NEXT ============ -->
+<section class="slide" id="s24">
+  <div class="grid-bg"></div>
+  <div class="slide-label">M0 · 정리</div>
+  <div class="slide-content">
+    <h2 class="sec-title reveal r1">M0 체크리스트 — <span class="hl">이 5가지가 끝났다면 준비 완료</span></h2>
+    <div class="step-flow" style="max-width:min(92vw, 1000px);">
+      <div class="tile reveal r2"><div class="t-num">✓ 01</div><h4>5개 툴 가입·로그인</h4><p>ChatGPT · Claude · Gemini · Genspark · AI Studio</p></div>
+      <div class="tile reveal r3"><div class="t-num">✓ 02</div><h4>맞춤형 지침 등록</h4><p>할루시네이션 방지 + 직업 설정 완료</p></div>
+      <div class="tile reveal r4"><div class="t-num">✓ 03</div><h4>실습 폴더 생성</h4><p>모듈별 폴더 + 나의 프롬프트 북</p></div>
+      <div class="tile reveal r5"><div class="t-num">✓ 04</div><h4>툴 비교표 저장</h4><p>도구 지도 캡처를 즐겨찾기에</p></div>
+      <div class="tile reveal r5"><div class="t-num">✓ 05</div><h4>내 프로젝트 한 줄 정의</h4><p>"나는 ___를 위한 ___ 서비스를 기획한다"</p></div>
+    </div>
+    <div class="next-banner reveal r6">
+      <span class="nb-label">NEXT → M01</span>
+      <span class="nb-title">프롬프트 엔지니어링 기초 — 좋은 프롬프트의 4가지 요소</span>
+    </div>
+  </div>
+  <div class="slide-footer"><span>DIGITAL HEALTHCARE × AI MASTER COURSE</span><span>M0 — 24 · END</span></div>
+</section>
+
+<!-- ============ 내비게이션 ============ -->
+<nav class="nav-dots" id="navDots" aria-label="슬라이드 이동"></nav>
+<div class="slide-counter" id="slideCounter">01 / 24</div>
+<div class="keyboard-hint">← → 방향키 · Space · 스크롤로 이동</div>
+
+<script>
+/* === 슬라이드 내비게이션: 방향키/스페이스/스크롤 + 도트 + 진행바 + reveal 트리거 === */
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsWrap = document.getElementById('navDots');
+  const counter = document.getElementById('slideCounter');
+  const bar = document.getElementById('progressBar');
+  let current = 0;
+
+  slides.forEach((s, i) => {
+    const a = document.createElement('a');
+    a.href = '#' + s.id;
+    a.setAttribute('aria-label', (i + 1) + '번 슬라이드');
+    dotsWrap.appendChild(a);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function setActive(i) {
+    current = i;
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    counter.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) setActive(slides.indexOf(e.target)); });
+  }, { threshold: 0.55 });
+  slides.forEach(s => io.observe(s));
+
+  function go(i) {
+    const n = Math.max(0, Math.min(slides.length - 1, i));
+    slides[n].scrollIntoView({ behavior: 'smooth' });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); go(current + 1); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(current - 1); }
+    if (e.key === 'Home') { e.preventDefault(); go(0); }
+    if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  setActive(0);
+})();
+</script>
+</body>
+</html>

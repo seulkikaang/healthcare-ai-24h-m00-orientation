@@ -1,0 +1,17 @@
+{
+  "source": "/Users/seulki/Documents/AI-Workspace/20_OUTPUTS/lecture/Documents__강의자료__강의-준비-자동화__courseware-generator__outputs__2/healthcare-ai-24h/M00-오리엔테이션.html",
+  "deploy_dir": "/Users/seulki/Documents/AI-Workspace/20_OUTPUTS/github-pages/healthcare-ai-24h-m00-orientation",
+  "assets": [
+    {
+      "ref": "images/m0/chatgpt-custom-settings.png",
+      "exists": true,
+      "size": 246745
+    },
+    {
+      "ref": "images/m0/tool-comparison.png",
+      "exists": true,
+      "size": 430850
+    }
+  ],
+  "sha256_index": "61567d93ad6c4f3c483d1dade70703869687dd1ef0de422850f082b8e57b9a2f"
+}
